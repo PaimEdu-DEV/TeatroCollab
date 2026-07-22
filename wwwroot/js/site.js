@@ -119,4 +119,66 @@ $('#mobile-checkout').addEventListener('click', () => $('#booking-panel').scroll
 $('#close-success').addEventListener('click', closeSuccess); $('#new-booking').addEventListener('click', closeSuccess); $('#view-ticket').addEventListener('click', () => { closeSuccess(); document.querySelector('#ingressos').scrollIntoView({ behavior: 'smooth' }); });
 $('#menu-button').addEventListener('click', () => { const nav = $('#mobile-nav'); const open = nav.hidden; nav.hidden = !open; $('#menu-button').setAttribute('aria-expanded', String(open)); });
 window.addEventListener('scroll', () => $('#site-header').classList.toggle('scrolled', window.scrollY > 10), { passive: true });
-updatePrices(); loadTickets();
+updatePrices(); loadTickets(); /* ==========================================
+   LÓGICA DE ALTERNÂNCIA DE TEMA (CLARO / ESCURO)
+   ========================================== */
+
+const themeToggleBtn = document.getElementById('theme-toggle');
+const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
+
+// Função para aplicar o tema
+function setTheme(theme) {
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', 'dark');
+    updateToggleButtons('☀️', 'Modo Claro');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('theme', 'light');
+    updateToggleButtons('🌙', 'Modo Escuro');
+  }
+}
+
+// Atualiza os ícones e rótulos dos botões
+function updateToggleButtons(icon, text) {
+  if (themeToggleBtn) {
+    const iconSpan = themeToggleBtn.querySelector('.theme-toggle-icon');
+    if (iconSpan) iconSpan.textContent = icon;
+  }
+  if (themeToggleMobileBtn) {
+    themeToggleMobileBtn.innerHTML = `<span class="theme-toggle-icon">${icon}</span> ${text}`;
+  }
+}
+
+// Alterna entre o tema Claro e Escuro
+function toggleTheme() {
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  if (currentTheme === 'dark') {
+    setTheme('light');
+  } else {
+    setTheme('dark');
+  }
+}
+
+// Verifica se já existe um tema salvo ou usa a preferência do sistema
+function initTheme() {
+  const savedTheme = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+    setTheme('dark');
+  } else {
+    setTheme('light');
+  }
+}
+
+// Ouvintes de clique nos botões
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', toggleTheme);
+}
+if (themeToggleMobileBtn) {
+  themeToggleMobileBtn.addEventListener('click', toggleTheme);
+}
+
+// Inicializa o tema ao carregar
+initTheme();
