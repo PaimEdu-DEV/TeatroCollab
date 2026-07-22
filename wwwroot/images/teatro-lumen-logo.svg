@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 42" role="img" aria-labelledby="title">
+  <title id="title">Teatro Lumen</title>
+  <g fill="none" stroke="#D9B86C" stroke-width="1.4">
+    <path d="M4 35.5V6.5h28v29"/>
+    <path d="M9 35.5V12.5h18v23"/>
+    <path d="M13.5 35.5V18h9v17.5"/>
+    <path d="M1 35.5h34M18 3v6"/>
+  </g>
+  <circle cx="18" cy="3" r="1.5" fill="#D9B86C"/>
+  <text x="43" y="18" fill="#FCFAF7" font-family="Cormorant Garamond, Georgia, serif" font-size="20" font-weight="600" letter-spacing=".2">Teatro</text>
+  <text x="43" y="34" fill="#D9B86C" font-family="Manrope, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="3.1">LUMEN</text>
+</svg>
