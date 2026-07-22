@@ -1,0 +1,2 @@
+/* O atributo hidden precisa prevalecer sobre o display grid do modal. */
+.success-dialog[hidden] { display: none; }

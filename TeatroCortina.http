@@ -1,0 +1,20 @@
+@TeatroAPI_HostAddress = http://localhost:5188
+
+GET {{TeatroAPI_HostAddress}}/api/bilheteria/assentos
+Accept: application/json
+
+###
+
+POST {{TeatroAPI_HostAddress}}/api/bilheteria/vender
+Content-Type: application/json
+
+{
+  "nomeCliente": "Visitante de teste",
+  "assento": "A1",
+  "idade": 25,
+  "estudante": false
+}
+
+###
+
+DELETE {{TeatroAPI_HostAddress}}/api/bilheteria/liberar/A1

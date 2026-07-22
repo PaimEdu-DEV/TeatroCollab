@@ -1,0 +1,12 @@
+# Artefatos de compilacao .NET
+bin/
+obj/
+
+# Configuracoes locais e ferramentas
+.vs/
+.agents/
+*.user
+*.suo
+
+# Publicacao
+publish/
